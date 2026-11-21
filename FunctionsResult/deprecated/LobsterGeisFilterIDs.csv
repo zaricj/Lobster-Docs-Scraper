@@ -1,0 +1,15 @@
+filter_id,	description
+5001,	result = RemoveLeadingZeros(a)
+2001,	result = sendet Email an (a) mit dem Betreff(b) Inhalt(c) und vom Typ (d). Typ 1 = Info; Typ 2 = Warning; Typ 3 Error (Abbruch!)
+5000,	result as String = CALLPGMV2(a=lib,b=pgm,c=IN_PARM(500A)
+508,	breche mit Fehlermeldung(a) ab
+2003,	result = (a) mit (b) [l]inks  oder [r]echts (c) auf (d) Stellen füllen (Version 2)
+503,	konvertiert Datum(a) von Format(b) nach Format(c)
+5002,	result = CALLPGMV2(a=lib,b=pgm,c=IN_PARM(500A),d=OUT_PARM_LEN)
+3007,	result = Verkettet Anzahl (c) der ab d uebergegenen Parameter mittels Zeichentrenner (a). Bei (b)=true wird trim auf die Werte ausgefuehrt.
+2010,	result = (BigInt)a/b
+2004,	result = Verkettet die uebergegenen Parameter ab c. (a) bestimmt einen Zeichentrenner, (b) ob ein trim auf die Werte durchgefuehrt werden soll
+507,	result = geis specific update-statement a [[param &1 = c], d,e, f,g,h,i,j], dbAlias = b
+2006,	result = SQL-Command a [[param &1 = c], d,e, f,g,h,i,j], dbAlias = b
+6003,	result = Liste aus SQL-Command a [[param &1 = c], d,e, f,g,h,i, j], dbAlias=b, Separator=j, List Name=k
+6004,	result = Liste aus SQL-Command a [[param &1 = c], d,e, f,g,h,i], dbAlias=b, Separator=j, Cut-Marker=k

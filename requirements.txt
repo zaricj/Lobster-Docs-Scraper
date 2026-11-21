@@ -1,0 +1,6 @@
+psutil==5.9.7
+playwright
+beautifulsoup4
+lxml
+pandas
+openpyxl
