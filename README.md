@@ -118,3 +118,52 @@ Contributions are welcome! Please open issues or submit pull requests for improv
 ## License
 
 This project is licensed under the MIT License.
+
+# Lobster Docs Scraper
+
+Downloads the complete public Lobster _data documentation (version 4.6, English) and combines it into one HTML file, for example as a knowledge source for AI Walker.
+
+## Installation
+
+```powershell
+pip install -r requirements.txt
+playwright install firefox
+```
+
+## Usage
+
+```powershell
+python lobster_docs_scraper.py              # load missing pages, build the HTML
+python lobster_docs_scraper.py --refresh    # load every page again, ignoring the cache
+python lobster_docs_scraper.py --limit 20   # only the first 20 pages (quick test)
+python lobster_docs_scraper.py --output other.html
+```
+
+Output: `output/LobsterDocumentation.html`.
+
+## What it does
+
+1. Loads the table of contents from `https://legacy-docs.lobstersoftware.com/_data/docs/46/en/toc` and reads the page tree (about 1,500 pages).
+2. Opens every page in a headless Firefox (Playwright), 4 pages in parallel with a short pause between requests. The site is behind Cloudflare, which blocks plain HTTP clients such as `requests` or `curl`, so a real browser is needed.
+3. Saves each page's raw HTML in `cache/`. A rerun only loads pages that are not cached yet, so an interrupted run can simply be started again.
+4. Cleans each page with BeautifulSoup: only the documentation text (`#main-content`) is kept, without navigation, scripts or styling. Tables, lists, code and images (as links to the original site) stay.
+5. Writes all pages, in table-of-contents order, into one file. Each page starts with its title, its path in the documentation tree (for example `Documentation - Lobster_data › GUI › Login`) and its source URL. Links between pages, and to sections within pages, jump within the file.
+
+A full first run takes about 15 minutes.
+
+## Settings
+
+At the top of `lobster_docs_scraper.py`:
+
+| Setting | Purpose |
+| --- | --- |
+| `BASE_URL` | Documentation version (currently 46, English) |
+| `MAX_WORKERS` | Pages loaded in parallel |
+| `RATE_LIMIT_RANGE` | Pause between two requests per worker, in seconds |
+| `TIMEOUT`, `RETRIES` | Per-page timeout and number of attempts |
+
+To use another documentation version, change `BASE_URL` and run with `--refresh` (or delete `cache/`).
+
+Pages without any text of their own (about 20 group pages such as "Basic functions" that only collect subpages) are left out; their titles stay in the table of contents, unlinked, so the tree stays readable.
+
+Pages that cannot be loaded after 3 attempts are listed at the end of the run and marked in the HTML file; rerun the script to retry them.
